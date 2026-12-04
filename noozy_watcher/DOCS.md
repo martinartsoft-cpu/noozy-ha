@@ -1,87 +1,98 @@
 # Noozy Watcher
 
-**Česky** · [English below](#english)
+Česky · [English](#english)
 
-Noozy Watcher hlídá vaše 3D tiskárny nepřetržitě - i když je PC s Noozy vypnuté. Každý tisk zapíše (i z Bambu Handy,
-z cloudu, krátké a zrušené tisky s procentem dokončení) a po zapnutí PC ho předá do Noozy, kde čeká v **Tiskách k odečtu**.
-Watcher sám **nikdy nic neodečítá** - odečítá Noozy na PC. Když Watcher viděl tisk celý (od začátku do konce), zapíše k němu i
-sloty AMS, ze kterých se tisklo, a která cívka v nich byla. PC pak po zapnutí takový tisk odečte samo, i když AMS dotiskl víc
-cívek a přepnul na záložní (dotištěné spotřebuje, zbytek z poslední) - jen když jsou cívky pořád tam, kde byly při konci
-tisku. Jinak tisk čeká v Tiscích k odečtu. Každý odečet je vidět v **Historii odečtů** a jde vrátit.
+Watcher běží v Home Assistantu a hlídá tiskárny i ve chvíli, kdy je počítač s Noozy vypnutý. Zapíše každý tisk,
+i ten spuštěný z Bambu Handy nebo z cloudu, i krátký a zrušený. Když pak zapneš počítač, tisky na tebe počkají
+v Noozy v Tiscích k odečtu.
+
+Watcher sám nic neodečítá, to dělá Noozy v počítači. Když Watcher viděl tisk od začátku do konce, ví i to, ze kterých
+slotů AMS se tisklo a jaké cívky v nich byly. Takový tisk pak Noozy odečte samo, i když AMS během tisku přepnul
+na záložní cívku. Podmínka je, že cívky jsou pořád tam, kde byly na konci tisku. Jinak tisk počká, až ho odečteš
+ručně. Každý odečet najdeš v Historii odečtů a jde vrátit.
 
 ## Instalace
 
-1. **Nastavení → Aplikace → Obchod s aplikacemi → ⋮ → Repozitáře** - přidejte adresu repozitáře Noozy.
-2. Nainstalujte **Noozy Watcher** a spusťte ho. V postranním panelu se objeví **Noozy Watcher**.
-3. V Noozy na PC: **Nastavení → Telefon a sync → Přidat Noozy Watcher** → **Zkopírovat odkaz**.
-4. Na stránce Noozy Watcher odkaz vložte a klikněte **Spárovat** (odkaz platí 2 minuty).
+1. V Home Assistantu: Nastavení → Aplikace → Obchod s aplikacemi → ⋮ → Repozitáře a přidej
+   `https://github.com/martinartsoft-cpu/noozy-ha`.
+2. Nainstaluj Noozy Watcher a spusť ho. V levém panelu se objeví Noozy Watcher.
+3. V Noozy v počítači: Nastavení → Telefon a sync → Přidat Noozy Watcher → Zkopírovat odkaz.
+4. Odkaz vlož na stránku Watcheru a klikni na Spárovat. Odkaz platí 2 minuty.
 
-Watcher si od PC převezme data a nastavení tiskáren - data PC zůstanou beze změny. Noozy na PC i Watcher musí mít
-stejnou verzi databáze; jinak se spojení odmítne s hláškou, co aktualizovat.
+Watcher si z počítače vezme kopii dat a nastavení tiskáren, v počítači se nic nemění. Watcher a Noozy v počítači
+musí mít stejnou verzi databáze, takže je aktualizuj spolu. Když se verze liší, Watcher napíše, co aktualizovat.
 
-## Home Assistant: entity a kontrola filamentu
+## Entity v Home Assistantu
 
-S nainstalovaným **Mosquitto broker** (Nastavení → Aplikace) Watcher sám založí zařízení **Noozy Watcher** s entitami:
+Pokud máš Mosquitto broker, Watcher sám založí zařízení Noozy Watcher:
 
-- **<tiskárna> <slot>** - kolik gramů zbývá na cívce ve slotu (sklad z PC minus tisky, které čekají na odečet). Atributy:
-  výrobce, materiál, barva, ID cívky, „váha odhadem".
-- **<tiskárna> - málo filamentu** - zapne se na začátku tisku, na který podle Noozy filament nestačí (gramy ze souboru na
-  tiskárně; zatím Bambu a Creality). Počítá i s náhradní cívkou stejného filamentu v AMS a s rezervou z nastavení aplikace.
-- **<tiskárna> - tisk** - události `print_finished` (každý zapsaný tisk; i `spools` - slot, cívka a jestli se z ní tisklo -
-  a `used_slots`) a `filament_short`.
-- **Tisky k odečtu** - kolik tisků čeká na odečet.
+- `<tiskárna> <slot>` - kolik gramů zbývá na cívce ve slotu. Počítá se se skladem z Noozy a s tisky, které ještě
+  čekají na odečet. V atributech je výrobce, materiál, barva a ID cívky.
+- `<tiskárna> - málo filamentu` - zapne se, když začne tisk, na který filament nestačí. Gramy bere ze souboru
+  na tiskárně (zatím Bambu a Creality) a počítá i se záložní cívkou stejného filamentu v AMS.
+- `<tiskárna> - tisk` - události `print_finished` a `filament_short`. U `print_finished` jsou i sloty a cívky,
+  ze kterých se tisklo (`spools`, `used_slots`).
+- `Tisky k odečtu` - kolik tisků čeká.
 
-Hotová automatizace (blueprint) **Noozy - málo filamentu před tiskem** pošle upozornění a volitelně tisk pozastaví tlačítkem
-pauzy z integrace tiskárny - jen u cívky se zváženým zbytkem. Import: Nastavení → Automatizace → Blueprinty → Importovat
-blueprint → adresa souboru `blueprints/automation/noozy/noozy_filament_check.yaml` v tomto repozitáři.
+K tomu je tu hotový blueprint **Noozy - málo filamentu před tiskem**. Pošle upozornění a když chceš, tisk pozastaví
+tlačítkem pauzy z integrace tiskárny. Pauzu dá jen u cívky, která je zvážená, ne u odhadu. Import: Nastavení →
+Automatizace → Blueprinty → Importovat blueprint a adresa souboru `blueprints/automation/noozy/noozy_filament_check.yaml`.
 
-## Co je dobré vědět
+## Dobré vědět
 
-- Přístupové kódy tiskáren jsou v datech aplikace bez šifrování (Linux v kontejneru nemá kam klíč schovat). Chrání je
-  oprávnění Home Assistantu. Záloha HA data Watcheru obsahuje.
-- Stránka Watcheru je dostupná jen přes Home Assistant (ingress), ne přímo z domácí sítě.
-- **Zrušit párování** smaže kopii dat z PC i nastavení tiskáren. Tisky, které PC ještě nedostalo, se tím ztratí.
-- Bambu A1 / P1 přijme jen několik současných připojení. Mimo tisk se Watcher připojuje jen na chvíli (dotaz každých 30 s);
-  během tisku drží jedno spojení a jen poslouchá změny (bez vyžádání celého stavu - tiskárnu zatěžuje méně a zachytí každé
-  přepnutí AMS). Když tiskárna spojení nepřijme, vrátí se k dotazům. Noozy na PC v tu dobu nenaslouchá.
+- Přístupové kódy tiskáren jsou v datech Watcheru nešifrované, chrání je oprávnění Home Assistantu.
+  Záloha HA je obsahuje.
+- Stránka Watcheru jde otevřít jen přes Home Assistant, ne přímo z domácí sítě.
+- Zrušit párování smaže kopii dat i nastavení tiskáren. Tisky, které ještě nedošly do počítače, se ztratí.
+- Bambu A1 a P1 zvládnou jen pár spojení naráz. Mimo tisk se Watcher ptá jednou za 30 s a hned se odpojí.
+  Během tisku drží jedno spojení a jen poslouchá, takže zachytí každé přepnutí AMS.
 
 ---
 
 ## English
 
-Noozy Watcher watches your 3D printers around the clock - even when the PC running Noozy is off. It records every print
-(also from Bambu Handy, the cloud, short and cancelled prints with completion percentage) and hands it to Noozy when the PC
-is back. The Watcher **never deducts anything** itself - Noozy on the PC does. When the Watcher saw a print from start to end, it also
-records the AMS slots it printed from and which spool was in them. The PC then deducts such a print on its own after starting,
-even when the AMS finished several spools and switched to a backup (finished spools are used up, the rest comes from the last
-one) - only if the spools are still where they were at the end of the print. Otherwise the print waits in **Prints to deduct**.
-Every deduction is listed in the **Deduction history** and can be undone.
+The Watcher runs in Home Assistant and keeps an eye on your printers even while the PC with Noozy is off. It records
+every print, including prints started from Bambu Handy or the cloud, and short or cancelled ones. When you switch the PC
+on, the prints are waiting in Noozy under Prints to deduct.
+
+The Watcher itself never deducts anything, Noozy on the PC does. If the Watcher saw a print from start to finish, it also
+knows which AMS slots were used and which spools were in them. Noozy then deducts that print by itself, even if the AMS
+switched to a backup spool during the print, as long as the spools are still where they were when the print ended.
+Otherwise the print waits for you. Every deduction shows up in the Deduction history and can be undone.
 
 ### Installation
 
-1. **Settings → Apps → App store → ⋮ → Repositories** - add the Noozy repository URL.
-2. Install **Noozy Watcher** and start it. **Noozy Watcher** appears in the sidebar.
-3. In Noozy on the PC: **Settings → Phone and sync → Add Noozy Watcher** → **Copy link**.
-4. Paste the link on the Noozy Watcher page and click **Pair** (the link is valid for 2 minutes).
+1. In Home Assistant: Settings → Apps → App store → ⋮ → Repositories and add
+   `https://github.com/martinartsoft-cpu/noozy-ha`.
+2. Install Noozy Watcher and start it. Noozy Watcher shows up in the sidebar.
+3. In Noozy on the PC: Settings → Phone and sync → Add Noozy Watcher → Copy link.
+4. Paste the link on the Watcher page and click Pair. The link is valid for 2 minutes.
 
-The Watcher receives the PC data and printer settings - the PC data stays unchanged. Noozy on the PC and the Watcher must
-have the same database version; otherwise the connection is refused with a message saying what to update.
+The Watcher takes a copy of the PC data and printer settings, nothing changes on the PC. The Watcher and Noozy on the PC
+need the same database version, so update them together. If they differ, the Watcher tells you what to update.
 
-### Home Assistant: entities and filament check
+### Home Assistant entities
 
-With the **Mosquitto broker** installed, the Watcher creates a **Noozy Watcher** device with: remaining grams per printer slot
-(PC stock minus prints waiting to be deducted), **<printer> - low filament** (turns on when a print starts that the filament is
-not enough for - grams from the file on the printer; Bambu and Creality for now; includes an identical backup spool in the AMS
-and the reserve from the app settings), **<printer> - print** events (`print_finished` with `spools` - slot, spool, printed from it - and `used_slots`; `filament_short`) and **Prints to deduct**.
-The blueprint **Noozy - low filament before printing** notifies you and can pause the print with the pause button of your printer
-integration - only for a weighed spool. Import it from `blueprints/automation/noozy/noozy_filament_check.yaml` in this repository.
+With the Mosquitto broker installed, the Watcher creates a Noozy Watcher device:
+
+- `<printer> <slot>` - grams left on the spool in the slot, from the Noozy stock minus prints still waiting
+  to be deducted. Attributes: brand, material, colour, spool ID.
+- `<printer> - low filament` - turns on when a print starts and the filament won't be enough. Grams come from the file
+  on the printer (Bambu and Creality for now), a backup spool of the same filament in the AMS counts too.
+- `<printer> - print` - `print_finished` and `filament_short` events. `print_finished` also lists the slots and spools
+  used (`spools`, `used_slots`).
+- `Prints to deduct` - how many prints are waiting.
+
+There's also a ready-made blueprint, **Noozy - low filament before printing**. It sends a notification and, if you want,
+pauses the print with the pause button of your printer integration. It only pauses for a weighed spool, not an estimate.
+Import it via Settings → Automations → Blueprints → Import blueprint with the URL of
+`blueprints/automation/noozy/noozy_filament_check.yaml`.
 
 ### Good to know
 
-- Printer access codes are stored unencrypted in the app data (Linux in a container has nowhere to hide a key). Home
-  Assistant permissions protect them. HA backups include the Watcher data.
-- The Watcher page is reachable only through Home Assistant (ingress), not directly from your network.
-- **Unpair** deletes the copy of PC data and printer settings. Prints the PC has not received yet are lost.
-- Bambu A1 / P1 accept only a few simultaneous connections. Outside of prints the Watcher connects only briefly (a query every
-  30 s); during a print it keeps one connection and only listens for changes (no full-state request - lighter for the printer and
-  it catches every AMS switch). If the printer refuses the connection, it falls back to queries. Noozy on the PC does not listen then.
+- Printer access codes are stored unencrypted in the Watcher data, protected by Home Assistant permissions.
+  HA backups include them.
+- The Watcher page only opens through Home Assistant, not directly from your network.
+- Unpair deletes the data copy and printer settings. Prints that haven't reached the PC yet are lost.
+- Bambu A1 and P1 only handle a few connections at once. Outside of prints the Watcher asks every 30 s and disconnects.
+  During a print it keeps one connection and only listens, so it catches every AMS switch.

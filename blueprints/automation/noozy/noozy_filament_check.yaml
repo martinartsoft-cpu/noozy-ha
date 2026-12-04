@@ -1,7 +1,5 @@
-# Noozy Watcher: málo filamentu na tisk, který právě začal - upozornění a volitelně pauza.
-# Watcher při startu tisku porovná gramy tisku (ze souboru na tiskárně) se zbytkem cívky v aktivním slotu podle Noozy
-# (sklad z PC minus tisky čekající na odečet, + náhradní cívka stejného filamentu v AMS) a zapne „málo filamentu".
-# Pauzu Noozy samo do tiskárny neposílá - stiskne ji tahle automatizace, a jen když je zbytek jistý (ne „váha odhadem").
+# Upozornění, když na právě spuštěný tisk nestačí filament. Volitelně tisk pozastaví.
+# Watcher sám tiskárnu nepozastaví, to dělá až tahle automatizace, a jen u zvážené cívky.
 blueprint:
   name: Noozy - málo filamentu před tiskem
   description: >-

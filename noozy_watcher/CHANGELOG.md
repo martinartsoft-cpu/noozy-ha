@@ -1,39 +1,33 @@
 # 1.0.6
 
-- K tisku se zapíše, jestli ho Watcher viděl celý, stav slotů AMS při konci a která cívka byla ve kterém slotu.
-  Noozy na PC pak po zapnutí odečte tisk sám - i tisk, při kterém AMS dotiskl víc cívek (dotištěné spotřebuje,
-  zbytek z poslední cívky), když cívky jsou pořád tam, kde byly při konci tisku.
-- Sledování, které se uprostřed tisku přeruší, se za „viděný celý" nepočítá.
-- Událost `print_finished` v Home Assistantu nese i `spools` (slot, cívka, jestli se z ní tisklo) a `used_slots`.
-- Během tisku Bambu drží Watcher jedno spojení a jen poslouchá změny (žádné opakované vyžádání celého stavu) - zachytí
-  každé přepnutí AMS a tiskárnu zatěžuje méně než dotaz jednou za 30 s. Když tiskárna spojení nepřijme, vrátí se k dotazům.
+- Tisk, který Watcher viděl celý, odečte Noozy po zapnutí počítače samo, i když AMS přepnul na záložní cívku.
+- `print_finished` obsahuje i sloty a cívky, ze kterých se tisklo.
+- Během tisku Bambu drží Watcher jedno spojení a jen poslouchá. Tiskárnu to zatěžuje méně a zachytí se každé
+  přepnutí AMS.
 
 # 1.0.5
 
-- K tisku se zapíšou sloty AMS / brány, ze kterých tiskárna během tisku tiskla. Když AMS dotiskne cívku a přepne
-  na záložní, Noozy se při odečtu zeptá na dotištěné cívky a automatický odečet z jedné cívky nepustí.
+- Watcher si pamatuje sloty, ze kterých se během tisku tisklo. Když AMS přepne na záložní cívku, Noozy se při odečtu
+  zeptá, které cívky se dotiskly.
 
 # 1.0.4
 
-- Tisk z Orcy se v Noozy nezapíše dvakrát až třikrát (soubor zachycený na kartě během nahrávání, pak znovu celý,
-  pak živě viděný konec). Watcher k tisku zapíše podpis souboru na kartě, takže ho PC po zapnutí nenabídne znovu.
-- Soubor jen odeslaný do tiskárny (bez tisku), když ho Watcher sledoval, se nenabízí jako tisk.
-- Změny stavu tiskárny se zapisují do záznamu na stránce Watcheru (hledáme falešně viděné konce tisků).
+- Tisk poslaný z Orcy se už nezapíše dvakrát nebo třikrát.
+- Soubor, který se do tiskárny jen nahrál a netiskl, se nenabízí jako tisk.
+- Změny stavu tiskárny jsou vidět v záznamu na stránce Watcheru.
 
 # 1.0.3
 
-- Databáze 36 (Noozy na PC: projekty, zákazníci u zakázek, štítky). Aktualizujte spolu s PC.
+- Databáze 36. Aktualizuj spolu s Noozy v počítači.
 
 # 1.0.2
 
-- Databáze 35 (Noozy 1.0.35 na PC: „Jen nacenění“ u soukromých zakázek). Aktualizujte spolu s PC.
+- Databáze 35. Aktualizuj spolu s Noozy v počítači.
 
 # 1.0.1
 
-- Po zapnutí PC se Watcher připojí do 10 s (dřív až za minutu, když bylo PC delší dobu vypnuté).
-  Síť prohledává nejvýš jednou za minutu.
+- Po zapnutí počítače se Watcher připojí do 10 s, dřív to mohlo trvat i minutu.
 
 # 1.0.0
 
-- První verze: hlídání tiskáren 24/7 (Bambu, Klipper/Moonraker, OctoPrint, PrusaLink, Creality, Elegoo), zápis každého tisku,
-  předání do Noozy na PC, webová stránka v postranním panelu HA.
+- První verze: Bambu, Klipper/Moonraker, OctoPrint, PrusaLink, Creality a Elegoo.
