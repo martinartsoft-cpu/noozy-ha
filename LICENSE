@@ -1,0 +1,30 @@
+Noozy Watcher
+Copyright (c) 2026 Martin Bartolšic. Všechna práva vyhrazena.
+
+Tenhle repozitář je veřejný jen proto, aby šel Noozy Watcher nainstalovat do Home Assistantu.
+Není to otevřený kód.
+
+Watcher můžeš zdarma stáhnout, nainstalovat a používat, i pro podnikání. Bez mého písemného
+svolení ho ale nesmíš upravovat, zpětně překládat ani dekompilovat, kopírovat jeho kód nebo
+části do jiných programů, prodávat ho ani šířit upravené verze. Zákaz zpětného překladu platí
+v rozsahu, který dovoluje zákon.
+
+Celé podmínky: https://noozy.cz/podminky-pouziti
+
+---
+
+Noozy Watcher
+Copyright (c) 2026 Martin Bartolšic. All rights reserved.
+
+This repository is public only so that Noozy Watcher can be installed in Home Assistant.
+It is not open source.
+
+You can download, install and use Watcher for free, including for business. Without my
+written permission you may not modify, reverse engineer or decompile it, copy its code or
+parts of it into other software, sell it or distribute modified versions. The ban on reverse
+engineering applies to the extent permitted by law.
+
+Full terms: https://noozy.cz/en/terms-of-use
+
+Watcher includes third-party libraries under their own licences (Kotlin, kotlinx, AndroidX Room
+and SQLite, Compose runtime, Skiko, Apache PDFBox, Commons Logging, Gson) - Apache License 2.0.
