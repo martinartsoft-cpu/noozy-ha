@@ -1,5 +1,5 @@
 name: Noozy Watcher
-version: "1.0.9"
+version: "1.0.10"
 slug: noozy_watcher
 description: Hlídá tiskárny, i když je počítač s Noozy vypnutý / Watches your printers while the PC with Noozy is off
 url: https://github.com/martinartsoft-cpu/noozy-ha

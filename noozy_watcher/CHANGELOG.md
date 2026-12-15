@@ -1,3 +1,9 @@
+# 1.0.10
+
+- Když má Noozy na PC nebo v telefonu jinou verzi než Watcher, stránka Watcheru napíše, co je potřeba aktualizovat.
+  Data jsou v pořádku, po aktualizaci se spojení obnoví samo.
+- Drobné opravy chyb.
+
 # 1.0.9
 
 - Drobné opravy chyb.
