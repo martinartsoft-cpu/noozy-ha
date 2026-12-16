@@ -1,3 +1,7 @@
+# 1.0.11
+
+- Nová verze dat kvůli Noozy na PC 1.0.85 a v telefonu 0.923. Aktualizuj všechno společně, jinak se spojení pozastaví, dokud nemají stejnou verzi.
+
 # 1.0.10
 
 - Když má Noozy na PC nebo v telefonu jinou verzi než Watcher, stránka Watcheru napíše, co je potřeba aktualizovat.
